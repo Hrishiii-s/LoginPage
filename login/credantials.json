@@ -1,0 +1,22 @@
+[
+    {
+        "username": "Smith",
+        "email": "user@ecesis.com",
+        "password": "pass123"
+    },
+    {
+        "username": "Hrishi",
+        "email": "hrishi@ecesis.com",
+        "password": "123123"
+    },
+    {
+        "username": "John",
+        "email": "john@gmail.com",
+        "password": "password"
+    },
+    {
+        "username": "William",
+        "email": "ok@gmail.com",
+        "password": "121212"
+    }
+]

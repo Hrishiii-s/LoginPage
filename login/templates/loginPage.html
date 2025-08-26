@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Bootstrap 5</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+   body {
+            background-color: #dfe6d1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+  .login-card{
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);    
+  }
+  .login-header{
+           background: linear-gradient(135deg, #556b2f, #3e5229);
+            color: white;
+        }
+    .btn{
+      background: linear-gradient(135deg, #6a8742, #465f2c);
+      color: white;
+    }
+    .btn:hover {
+    background: linear-gradient(135deg, #5e7c39, #3e5229);
+    color: white;
+}
+    </style>
+</head>
+<body>
+<div class ="container">  
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card login-card">
+        <div class="card-header login-header text-center py-4">
+          <h3 class="mb-0">
+          <i class="bi bi-person-circle me-2"></i>
+          Login</h3>
+        </div>
+        <div class="card-body">
+          {% if error %}
+            <div class="alert alert-danger" role="alert">
+          {{ error }}
+          
+         </div>
+          {% endif %}
+          {% if success %}
+            <div class="alert alert-success" role="alert">
+              {{ success }}
+            </div>
+          {% endif %}
+
+          <form method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+           <div class="input-group">
+              <span class="input-group-text">
+                 <i class="bi bi-envelope"></i>
+               </span>
+               <input type="email" name="email" class="form-control" placeholder="Enter your email">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-lock"></i>
+            </span>
+            <input type="password" name="password"  class="form-control" placeholder="Enter your password">
+          </div>
+          </div>
+          <div class="mb-3">
+            <button type="submit" class="btn btn-lg  w-100">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Login
+            </button>
+
+          </div>
+        </form>
+     </div>
+   </div>
+  </div>
+</div>
+</div>
+</body>
+</html>
